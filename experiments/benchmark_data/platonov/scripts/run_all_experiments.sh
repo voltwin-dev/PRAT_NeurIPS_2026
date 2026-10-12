@@ -1,3 +1,5 @@
+# Copied from https://github.com/yandex-research/heterophilous-graphs
+# (MIT License, Copyright (c) 2023-present Yandex Research). See LICENSE in this directory.
 python train.py --name ResNet_l1 --dataset roman-empire --model ResNet --num_layers 1 --device cuda:0
 python train.py --name ResNet_l2 --dataset roman-empire --model ResNet --num_layers 2 --device cuda:0
 python train.py --name ResNet_l3 --dataset roman-empire --model ResNet --num_layers 3 --device cuda:0

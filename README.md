@@ -14,7 +14,6 @@ experiments/
   benchmark_data/                8-dataset standard benchmark suite
     data.py                      Dataset preparation
     exp.py                       Main experiment driver (CLI + YAML config)
-    hyperparams_tuning.py        Optuna-based hyperparameter search
     platonov/                    DGL-based pipeline for the 7-dataset Platonov benchmark
   synthetic_data/
     homophily_exp.py             Sweep across synthetic graphs of varying homophily
@@ -49,11 +48,15 @@ python experiments/benchmark_data/exp.py --datasets cornell --config-yaml my_con
 
 ## Platonov benchmark
 
-`experiments/benchmark_data/platonov/` contains a DGL port of [Platonov et al. (ICLR 2023)](https://github.com/yandex-research/heterophilous-graphs) extended with PRAT. See its [README](experiments/benchmark_data/platonov/README.md) for usage.
+`experiments/benchmark_data/platonov/` is adapted from the official DGL implementation of [Platonov et al. (ICLR 2023)](https://github.com/yandex-research/heterophilous-graphs) and extended with PRAT. See its [README](experiments/benchmark_data/platonov/README.md) for usage.
 
 ## License
 
 This repository is released under the **MIT License** (see `LICENSE`).
+
+### Third-party code
+
+`experiments/benchmark_data/platonov/` contains files copied or adapted from the official implementation of [Platonov et al. (ICLR 2023)](https://github.com/yandex-research/heterophilous-graphs), Copyright (c) 2023-present Yandex Research, released under the MIT License. The original copyright and permission notice is kept in [`experiments/benchmark_data/platonov/LICENSE`](experiments/benchmark_data/platonov/LICENSE) and continues to apply to the portions derived from that code. Each such file names its origin in its first lines. The license of this repository applies to the PRAT additions.
 
 ### Datasets
 

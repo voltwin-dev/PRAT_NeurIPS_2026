@@ -1,3 +1,5 @@
+# Copied from https://github.com/yandex-research/heterophilous-graphs
+# (MIT License, Copyright (c) 2023-present Yandex Research). See LICENSE in this directory.
 import os
 import yaml
 import numpy as np

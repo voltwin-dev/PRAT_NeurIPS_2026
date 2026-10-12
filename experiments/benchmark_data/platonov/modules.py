@@ -1,3 +1,5 @@
+# Adapted from https://github.com/yandex-research/heterophilous-graphs
+# (MIT License, Copyright (c) 2023-present Yandex Research). See LICENSE in this directory.
 import numpy as np
 import torch
 from torch import nn

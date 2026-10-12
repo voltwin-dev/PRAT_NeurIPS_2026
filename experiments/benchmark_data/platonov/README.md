@@ -5,7 +5,7 @@ the seven heterophilic node-classification datasets introduced / curated by
 [Platonov et al., ICLR 2023, "A critical look at the evaluation of GNNs under
 heterophily"](https://arxiv.org/abs/2302.11640).
 
-This directory is a **DGL** port of Platonov's official PyG codebase
+This directory is adapted from Platonov's official DGL codebase
 (https://github.com/yandex-research/heterophilous-graphs), extended with a
 PRAT module (`modules.py:PRATModule`).
 
@@ -109,3 +109,13 @@ within standard error of Platonov's reported best.)
   amazon-ratings / minesweeper / questions.
 - All experiments here use `seed=0..num_runs-1` for the model RNG, but the
   data split is the i-th predefined split (no random resplitting).
+
+## License
+
+`datasets.py`, `model.py`, `modules.py`, `train.py`, `utils.py`, `environment.yml` and
+`scripts/run_all_experiments.sh` are copied or adapted from the official implementation of
+Platonov et al. (https://github.com/yandex-research/heterophilous-graphs), Copyright (c)
+2023-present Yandex Research, released under the MIT License. The original copyright and
+permission notice is in `LICENSE` in this directory and continues to apply to the portions
+derived from that code. The PRAT additions in these files, and the remaining files in this
+directory, are covered by the license of this repository.
