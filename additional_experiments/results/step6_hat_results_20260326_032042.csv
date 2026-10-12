@@ -1,2 +1,0 @@
-model,dataset,mean_acc,std_acc,nhid,nlayers,heads,drop_in,drop,lr,weight_decay
-HAT,squirrel,36.99,1.89,64,3,1,0.1952,0.6977,0.000309,0.000020

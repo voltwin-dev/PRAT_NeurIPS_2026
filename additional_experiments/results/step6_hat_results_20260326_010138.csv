@@ -1,2 +1,0 @@
-model,dataset,mean_acc,std_acc,nhid,nlayers,heads,drop_in,drop,lr,weight_decay
-HAT,film,33.64,1.26,64,3,16,0.5387,0.0971,0.026347,0.000196

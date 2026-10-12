@@ -1,2 +1,0 @@
-model,dataset,mean_acc,std_acc,nhid,nlayers,heads,drop_in,drop,lr,weight_decay
-HAT,cora,88.36,1.09,64,4,4,0.5632,0.4233,0.001937,0.004528

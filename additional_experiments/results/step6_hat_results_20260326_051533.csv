@@ -1,2 +1,0 @@
-model,dataset,mean_acc,std_acc,nhid,nlayers,heads,drop_in,drop,lr,weight_decay
-HAT,citeseer,77.90,1.35,64,2,2,0.4472,0.6347,0.005848,0.000859

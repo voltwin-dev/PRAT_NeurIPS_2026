@@ -247,8 +247,7 @@ class PRATModule(nn.Module):
     """
     def __init__(self, dim, hidden_dim_multiplier, num_heads, dropout,
                  num_classes=5, signature_eigenvalues=None,
-                 init_type='signature', freeze_metric=False, init_seed=0,
-                 **kwargs):
+                 init_type='signature', **kwargs):
         super().__init__()
 
         _check_dim_and_num_heads_consistency(dim, num_heads)
@@ -258,8 +257,6 @@ class PRATModule(nn.Module):
         self.num_classes = num_classes
         self.d_k = num_classes
         self.init_type = init_type
-        # only read by the 'random' initialization control
-        self.init_seed = init_seed
 
         # Q projection: bias=False (matches official)
         self.W_q = nn.Linear(dim, num_heads * num_classes, bias=False)
@@ -285,64 +282,22 @@ class PRATModule(nn.Module):
         nn.init.zeros_(self.W_v.bias)
 
         self._init_D(signature_eigenvalues)
-        # PRAT_fixed ablation: freeze the metric D (the diagonal Lambda) at its
-        # signature initialization while keeping W_q / W_v / self-loop scale
-        # learnable. Matches the Table 5 PRAT_fixed variant.
-        if freeze_metric:
-            self.D.requires_grad_(False)
 
     def _init_D(self, eigenvalues):
-        """Initialize the diagonal metric.
-
-        Beyond the two variants of the paper ('signature', 'ones'), four
-        controls separate the two pieces of information the signature carries,
-        its sign pattern and its relative magnitudes:
-          abs_pos : |lambda| under the positive-definite constraint
-                    (informed magnitudes, no negative directions)
-          flip    : -lambda (informed magnitudes, inverted sign pattern)
-          sign    : sign(lambda) at the uniform magnitude of 'ones'
-                    (sign pattern only, no magnitude information)
-          random  : the same number of negative entries as the signature with
-                    magnitudes drawn at the signature's scale (any indefinite
-                    initialization of matching inertia)
-        """
         with torch.no_grad():
-            scale = 1.0 / np.sqrt(self.d_k)
-            if eigenvalues is not None:
-                std = np.std(eigenvalues)
-                normalized = eigenvalues if std == 0 else eigenvalues / std
-
             if self.init_type == 'signature' and eigenvalues is not None:
-                values = normalized * scale
+                std = np.std(eigenvalues)
+                if std == 0:
+                    normalized = eigenvalues
+                else:
+                    normalized = eigenvalues / std
+                for h in range(self.num_heads):
+                    self.D.data[h].copy_(torch.from_numpy(
+                        (normalized / np.sqrt(self.d_k)).astype(np.float64)
+                    ).float())
             elif self.init_type == 'ones':
-                # softplus(D) = scale for every entry
-                self.D.data.fill_(float(np.log(np.expm1(scale))))
-                return
-            elif self.init_type == 'abs_pos' and eigenvalues is not None:
-                # same softplus constraint as 'ones', informed magnitudes
-                magnitudes = np.abs(normalized) * scale
-                values = np.log(np.expm1(np.maximum(magnitudes, 1e-12)))
-            elif self.init_type == 'flip' and eigenvalues is not None:
-                values = -normalized * scale
-            elif self.init_type == 'sign' and eigenvalues is not None:
-                values = np.sign(normalized) * scale
-            elif self.init_type == 'random' and eigenvalues is not None:
-                rng = np.random.default_rng(self.init_seed)
-                num_negative = int((normalized < 0).sum())
-                signs = np.ones(self.d_k)
-                signs[rng.permutation(self.d_k)[:num_negative]] = -1.0
-                magnitudes = np.abs(rng.standard_normal(self.d_k))
-                target = np.abs(normalized).mean()
-                if magnitudes.mean() > 0:
-                    magnitudes = magnitudes / magnitudes.mean() * target
-                values = signs * magnitudes * scale
-            else:
-                return
-
-            for h in range(self.num_heads):
-                self.D.data[h].copy_(torch.from_numpy(
-                    np.asarray(values, dtype=np.float64)
-                ).float())
+                init_val = np.log(np.exp(1.0 / np.sqrt(self.d_k)) - 1.0)
+                self.D.data.fill_(init_val)
 
     def forward(self, graph, x):
         N = x.size(0)
@@ -350,8 +305,7 @@ class PRATModule(nn.Module):
         V = self.W_v(x).reshape(N, self.num_heads, self.head_dim)
 
         # Get effective D (softplus for 'ones' init, raw for 'signature')
-        D = (torch.nn.functional.softplus(self.D)
-             if self.init_type in ('ones', 'abs_pos') else self.D)
+        D = torch.nn.functional.softplus(self.D) if self.init_type == 'ones' else self.D
 
         # Pre-compute self-loop mask on edges
         src, dst = graph.edges()

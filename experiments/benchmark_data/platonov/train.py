@@ -12,13 +12,11 @@ from datasets import Dataset
 from utils import Logger, get_parameter_groups, get_lr_scheduler_with_warmup
 
 
-def compute_signature_eigenvalues(dataset, split=0):
-    """Compute graph signature eigenvalues from training labels (self-loops excluded).
+def compute_signature_eigenvalues(dataset, split):
+    """Compute graph signature eigenvalues from one split's training labels (self-loops excluded).
 
-    `split` selects which data split's training set defines the signature. The default of 0
-    reproduces every Platonov run reported so far, where one signature was estimated once and
-    reused across splits. Passing the current split restricts the estimate to that split's
-    training labels, so no label outside it is read.
+    Only the training nodes of `split` contribute, so no validation or test label of that split
+    reaches the initialization.
     """
     graph = dataset.graph
     labels = dataset.labels.cpu()
@@ -156,10 +154,10 @@ def main():
                       use_adjacency_features=args.use_adjacency_features,
                       do_not_use_original_features=args.do_not_use_original_features)
 
+    # PRAT's metric D has one entry per class. dataset.num_targets is 1 for binary tasks
+    # (a single BCE logit), so the class count is taken from the labels instead.
     num_classes = None
     if args.model == 'PRAT':
-        # num_targets is 1 on the binary ROC-AUC datasets, which would size D as 1x1.
-        # The class count is what the metric needs, as train_single_config.py already does.
         num_classes = int(dataset.labels.max().item()) + 1
 
     logger = Logger(args, metric=dataset.metric, num_data_splits=dataset.num_data_splits)
