@@ -8,6 +8,8 @@ Reference:
     Zhu, J., Yan, Y., Zhao, L., Heimann, M., Akoglu, L., & Koutra, D. (2020).
     "Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs."
     In Advances in Neural Information Processing Systems (NeurIPS).
+
+Official code (TensorFlow): https://github.com/GemsLab/H2GCN
 """
 
 import torch

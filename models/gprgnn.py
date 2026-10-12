@@ -8,6 +8,8 @@ Reference:
     Chien, E., Peng, J., Li, P., & Milenkovic, O. (2021).
     "Adaptive Universal Generalized PageRank Graph Neural Network."
     In International Conference on Learning Representations (ICLR).
+
+Adapted from the official implementation: https://github.com/jianhao2016/GPRGNN
 """
 
 import torch

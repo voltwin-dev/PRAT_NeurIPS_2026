@@ -6,7 +6,8 @@ Paper: https://arxiv.org/abs/2101.00797
 Official code: https://github.com/bdy9527/FAGCN
 
 This implementation adapts FAGCN from DGL to PyTorch Geometric format for
-compatibility with the PlainGNN framework.
+compatibility with the PlainGNN framework. The official code is released under
+the Apache License 2.0, a copy of which is in models/FAGCN_LICENSE.
 
 Key Features:
     - Edge-level adaptive frequency filtering via learned gates

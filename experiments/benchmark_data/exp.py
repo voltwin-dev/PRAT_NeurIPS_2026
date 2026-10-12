@@ -130,16 +130,12 @@ def parse_model_name(model_name):
         return GINModel, {}
     elif model_name == 'CPGNN':
         return CPGNNModel, {}
-    elif model_name == 'ACMGCN':
-        return ACMGCNModel, {'use_identity': True}
     elif model_name == 'FAGCN':
         return FAGCNModel, {}
-    elif model_name == 'GCNII':
-        return GCNIIModel, {'lamda': 0.5, 'alpha': 0.1, 'variant': False}
-    elif model_name == 'M2MGNN':
-        return M2MGNNModel, {'c': 4, 'beta': 0.5, 'temperature': 1.0}
     else:
-        raise ValueError(f"Unknown model: {model_name}")
+        # Every other baseline (GAT, GATv2, SAGE, BernNet, GPR-GNN, H2GCN, ...) is looked up in
+        # the registry of models/model.py and built with its constructor defaults.
+        return get_model_class(model_name), {}
 
 
 def create_model(model_name, nfeat, nhid, nclass, nlayers, heads, drop_in, drop, data=None):

@@ -29,7 +29,7 @@ The Platonov benchmarks (7 datasets, DGL) are in `experiments/benchmark_data/pla
 
 This repository is released under the **MIT License** (see `LICENSE`).
 
-`experiments/benchmark_data/platonov/` includes code adapted from [Platonov et al. (ICLR 2023)](https://github.com/yandex-research/heterophilous-graphs), Copyright (c) 2023-present Yandex Research, under the MIT License. Its original notice is kept in `experiments/benchmark_data/platonov/LICENSE` and applies to those portions.
+`experiments/benchmark_data/platonov/` includes code adapted from [Platonov et al. (ICLR 2023)](https://github.com/yandex-research/heterophilous-graphs), Copyright (c) 2023-present Yandex Research, under the MIT License. Its original notice is kept in `experiments/benchmark_data/platonov/LICENSE` and applies to those portions. The baselines in `models/` credit the official code of each method in their file headers, and portions adapted from that code remain subject to its original terms; FAGCN's official code is under the Apache License 2.0, included in `models/FAGCN_LICENSE`.
 
 Datasets keep their original licenses:
 

@@ -8,6 +8,8 @@ Reference:
     He, M., Wei, Z., Huang, Z., & Xu, H. (2021).
     "BernNet: Learning Arbitrary Graph Spectral Filters via Bernstein Approximation."
     In Advances in Neural Information Processing Systems (NeurIPS).
+
+Adapted from the official implementation: https://github.com/ivam-he/BernNet
 """
 
 import torch
