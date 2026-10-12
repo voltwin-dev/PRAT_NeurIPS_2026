@@ -1,0 +1,2 @@
+model,dataset,mean_acc,std_acc,nhid,nlayers,heads,drop_in,drop,lr,weight_decay
+HAT,pubmed,89.89,0.53,64,4,2,0.5583,0.2006,0.022158,0.000011

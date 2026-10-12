@@ -1,0 +1,2 @@
+model,dataset,mean_acc,std_acc,nhid,nlayers,heads,drop_in,drop,lr,weight_decay
+HAT,chameleon,57.57,2.44,64,4,2,0.1054,0.3538,0.000190,0.000083

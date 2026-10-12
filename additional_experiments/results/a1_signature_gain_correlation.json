@@ -1,0 +1,92 @@
+{
+ "definition": "Spearman rank correlation across the eight standard benchmarks between n_minus, the number of negative eigenvalues of the graph signature matrix in Table 1, and the accuracy a high-pass or signed model gains over GCN in Table 3.",
+ "source": "submitted paper Table 1 and Table 3",
+ "csv_crosscheck": "step1/step2 sweep outputs for GPR-GNN and BernNet",
+ "csv_mismatches": [],
+ "datasets": [
+  "Cora",
+  "PubMed",
+  "Citeseer",
+  "Chameleon",
+  "Squirrel",
+  "Actor",
+  "Cornell",
+  "Texas"
+ ],
+ "n_minus": [
+  0.0,
+  0.0,
+  0.0,
+  2.0,
+  1.0,
+  0.0,
+  2.0,
+  3.0
+ ],
+ "per_model": {
+  "FAGCN": {
+   "gain_over_gcn": {
+    "Cora": 0.43,
+    "PubMed": 0.28,
+    "Citeseer": -0.23,
+    "Chameleon": -2.36,
+    "Squirrel": -5.4,
+    "Actor": 5.95,
+    "Cornell": 15.95,
+    "Texas": 13.51
+   },
+   "spearman_rho": 0.23,
+   "p_value": 0.584
+  },
+  "GPR-GNN": {
+   "gain_over_gcn": {
+    "Cora": 1.11,
+    "PubMed": 1.26,
+    "Citeseer": 0.07,
+    "Chameleon": 0.75,
+    "Squirrel": -3.49,
+    "Actor": 4.82,
+    "Cornell": 30.27,
+    "Texas": 25.13
+   },
+   "spearman_rho": 0.332,
+   "p_value": 0.422
+  },
+  "BernNet": {
+   "gain_over_gcn": {
+    "Cora": 1.35,
+    "PubMed": 1.38,
+    "Citeseer": 0.1,
+    "Chameleon": 3.34,
+    "Squirrel": 0.43,
+    "Actor": 4.64,
+    "Cornell": 32.44,
+    "Texas": 25.4
+   },
+   "spearman_rho": 0.6,
+   "p_value": 0.116
+  }
+ },
+ "mean_gain": {
+  "Cora": 0.96,
+  "PubMed": 0.97,
+  "Citeseer": -0.02,
+  "Chameleon": 0.58,
+  "Squirrel": -2.82,
+  "Actor": 5.14,
+  "Cornell": 26.22,
+  "Texas": 21.35
+ },
+ "mean_spearman_rho": 0.332,
+ "mean_p_value": 0.422,
+ "rank_displacement": {
+  "Squirrel": -4,
+  "Cora": 3,
+  "PubMed": 3,
+  "Chameleon": -3,
+  "Actor": 2,
+  "Citeseer": -1,
+  "Cornell": 1,
+  "Texas": -1
+ }
+}

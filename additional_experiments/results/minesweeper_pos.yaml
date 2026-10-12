@@ -1,0 +1,43 @@
+dataset: minesweeper
+metric: ROC AUC
+n_splits: 10
+config:
+  dataset: minesweeper
+  hidden_dim: 128
+  num_layers: 4
+  num_heads: 8
+  hidden_dim_multiplier: 0.5
+  normalization: LayerNorm
+  dropout: 0.1
+  lr: 7.0e-05
+  weight_decay: 0.001
+  num_steps: 2000
+  warmup_proportion: 0.0
+  init_type: ones
+  seed: 42
+val_metric_mean: 0.9210336
+val_metric_std: 0.006578583994886589
+test_metric_mean: 0.9228099999999999
+test_metric_std: 0.005562282784772615
+val_metric_values:
+- 0.9122969999999999
+- 0.918942
+- 0.922166
+- 0.916427
+- 0.921064
+- 0.9230439999999999
+- 0.936148
+- 0.9186489999999999
+- 0.9256989999999999
+- 0.9158999999999998
+test_metric_values:
+- 0.924682
+- 0.917651
+- 0.9252
+- 0.920317
+- 0.918202
+- 0.9277160000000001
+- 0.914941
+- 0.918856
+- 0.929191
+- 0.931344

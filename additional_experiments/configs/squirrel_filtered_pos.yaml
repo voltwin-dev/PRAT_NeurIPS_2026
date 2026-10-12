@@ -1,0 +1,19 @@
+# PRAT on squirrel-filtered (Platonov filtered Wikipedia, 2223 nodes, 5 classes).
+# Paper Table 4 config recovered from experiments/squirrel-filtered/PRAT_HPO_03
+# (test 0.39604 +/- 0.02252 = paper 39.60 +/- 2.25).
+dataset: squirrel-filtered
+
+hidden_dim: 512
+num_layers: 1
+num_heads: 8
+hidden_dim_multiplier: 0.5
+normalization: LayerNorm
+dropout: 0.6265996758885968
+
+lr: 0.00015936530914022057
+weight_decay: 0.023363306289369484
+num_steps: 500
+warmup_proportion: 0.041641886199310224
+
+init_type: ones
+seed: 42

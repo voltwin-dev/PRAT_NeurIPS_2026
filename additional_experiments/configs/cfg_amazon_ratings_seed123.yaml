@@ -1,0 +1,17 @@
+# PRAT on amazon-ratings (Platonov, 24,492 nodes, 5 classes, accuracy).
+dataset: amazon-ratings
+
+hidden_dim: 512
+num_layers: 2
+num_heads: 8
+hidden_dim_multiplier: 1
+normalization: LayerNorm
+dropout: 0.2
+
+lr: 3.0e-4
+weight_decay: 0.001
+num_steps: 2000
+warmup_proportion: 0.1
+
+init_type: signature
+seed: 123

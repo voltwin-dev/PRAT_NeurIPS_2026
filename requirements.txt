@@ -1,0 +1,31 @@
+# Core deep-learning stack
+torch>=2.0
+torch-geometric>=2.4
+
+# DGL is used by experiments/benchmark_data/platonov/ (not the main suite).
+# Pin the version that matches your CUDA toolkit; on CPU-only machines:
+#   pip install dgl
+# On CUDA 11.x / 12.x, follow https://www.dgl.ai/pages/start.html
+dgl>=1.1
+
+# Hyperparameter optimisation
+optuna>=3.0
+
+# Numerics + data
+numpy>=1.23
+pandas>=1.5
+scipy>=1.10
+scikit-learn>=1.2
+
+# Plotting / visualisation
+matplotlib>=3.6
+seaborn>=0.12
+
+# Misc utilities
+PyYAML>=6.0
+tqdm>=4.65
+
+# Optional: torch_scatter / torch_sparse are NOT required.
+# The baseline implementations in models/g2gnn.py, n2.py, and ordered_gnn.py
+# include pure-PyTorch fallbacks; you can ignore these packages unless you want
+# the optimised CUDA kernels.

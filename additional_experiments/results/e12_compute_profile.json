@@ -1,0 +1,70 @@
+{
+ "tolokers": {
+  "nodes": 11758,
+  "edges": 1049758,
+  "config": {
+   "hidden_dim": 128,
+   "num_layers": 4,
+   "num_heads": 4,
+   "hidden_dim_multiplier": 2,
+   "dropout": 0.1
+  },
+  "models": {
+   "PRAT": {
+    "ms_per_step": 26.72,
+    "peak_mem_MiB": 1084.4,
+    "parameters": 336689,
+    "time_vs_GAT": 1.172,
+    "mem_vs_GAT": 1.201
+   },
+   "GAT": {
+    "ms_per_step": 22.8,
+    "peak_mem_MiB": 903.0,
+    "parameters": 336657,
+    "time_vs_GAT": 1.0,
+    "mem_vs_GAT": 1.0
+   },
+   "GT": {
+    "ms_per_step": 32.85,
+    "peak_mem_MiB": 466.1,
+    "parameters": 531713,
+    "time_vs_GAT": 1.441,
+    "mem_vs_GAT": 0.516
+   }
+  }
+ },
+ "questions": {
+  "nodes": 48921,
+  "edges": 356001,
+  "config": {
+   "hidden_dim": 512,
+   "num_layers": 5,
+   "num_heads": 8,
+   "hidden_dim_multiplier": 0.5,
+   "dropout": 0.2
+  },
+  "models": {
+   "PRAT": {
+    "ms_per_step": 88.73,
+    "peak_mem_MiB": 3791.2,
+    "parameters": 2830201,
+    "time_vs_GAT": 0.973,
+    "mem_vs_GAT": 1.026
+   },
+   "GAT": {
+    "ms_per_step": 91.23,
+    "peak_mem_MiB": 3696.9,
+    "parameters": 2830121,
+    "time_vs_GAT": 1.0,
+    "mem_vs_GAT": 1.0
+   },
+   "GT": {
+    "ms_per_step": 175.17,
+    "peak_mem_MiB": 5285.5,
+    "parameters": 6734081,
+    "time_vs_GAT": 1.92,
+    "mem_vs_GAT": 1.43
+   }
+  }
+ }
+}

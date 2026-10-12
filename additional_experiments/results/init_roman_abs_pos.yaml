@@ -1,0 +1,44 @@
+dataset: roman-empire
+metric: accuracy
+n_splits: 10
+config:
+  dataset: roman-empire
+  hidden_dim: 512
+  num_layers: 5
+  num_heads: 8
+  hidden_dim_multiplier: 1
+  normalization: LayerNorm
+  dropout: 0.2
+  lr: 0.0003
+  weight_decay: 0.0
+  num_steps: 1000
+  warmup_proportion: 0.0
+  init_type: abs_pos
+  seed: 42
+  init_seed: 0
+val_metric_mean: 0.88264781832695
+val_metric_std: 0.004781561992821557
+test_metric_mean: 0.8790504515171051
+test_metric_std: 0.006134776482281257
+val_metric_values:
+- 0.8797881603240967
+- 0.8903794884681702
+- 0.8769637942314148
+- 0.8902029991149902
+- 0.8826125264167786
+- 0.8850838541984558
+- 0.8799646496772766
+- 0.8780229091644287
+- 0.8842012286186218
+- 0.8792585730552673
+test_metric_values:
+- 0.8750441074371338
+- 0.8842216730117798
+- 0.8821037411689758
+- 0.8833391666412354
+- 0.877161979675293
+- 0.8911048173904419
+- 0.8757500648498535
+- 0.8697493672370911
+- 0.8773384690284729
+- 0.8746911287307739

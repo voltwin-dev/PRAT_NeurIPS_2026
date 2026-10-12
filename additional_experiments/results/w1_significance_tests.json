@@ -1,0 +1,148 @@
+{
+ "welch": {
+  "note": "Welch's t from mean, sd and n=10 per side; inputs are the submitted tables",
+  "results": {
+   "roman-empire PRAT vs GAT-sep": {
+    "ours": 90.08,
+    "theirs": 88.75,
+    "partner": "GAT-sep",
+    "source": "Table 4",
+    "t": 5.658,
+    "p_value": 3.91e-05
+   },
+   "tolokers PRAT vs GAT-sep": {
+    "ours": 85.04,
+    "theirs": 83.78,
+    "partner": "GAT-sep",
+    "source": "Table 4",
+    "t": 6.183,
+    "p_value": 8.19e-06
+   },
+   "amazon-ratings PRAT vs SAGE": {
+    "ours": 53.78,
+    "theirs": 53.63,
+    "partner": "SAGE",
+    "source": "Table 4",
+    "t": 0.619,
+    "p_value": 0.546
+   },
+   "cham-filt PRAT vs FAGCN": {
+    "ours": 42.69,
+    "theirs": 41.9,
+    "partner": "FAGCN",
+    "source": "Table 4",
+    "t": 0.657,
+    "p_value": 0.52
+   },
+   "Citeseer PRAT vs BernNet": {
+    "ours": 78.06,
+    "theirs": 77.79,
+    "partner": "BernNet",
+    "source": "Table 3",
+    "t": 0.439,
+    "p_value": 0.666
+   },
+   "Actor PRAT vs FAGCN": {
+    "ours": 37.26,
+    "theirs": 36.51,
+    "partner": "FAGCN",
+    "source": "Table 3",
+    "t": 1.344,
+    "p_value": 0.197
+   }
+  }
+ },
+ "paired_wilcoxon": {
+  "note": "exact paired signed-rank over the shared splits of stored per-split runs",
+  "results": {
+   "PRAT vs PRAT_pos": {
+    "amazon_ratings": {
+     "mean_diff_pp": 0.07,
+     "splits_favouring_first": 7,
+     "n_splits": 10,
+     "p_value": 0.4922
+    },
+    "chameleon_filtered": {
+     "mean_diff_pp": 2.06,
+     "splits_favouring_first": 8,
+     "n_splits": 10,
+     "p_value": 0.0391
+    },
+    "minesweeper": {
+     "mean_diff_pp": -0.03,
+     "splits_favouring_first": 4,
+     "n_splits": 10,
+     "p_value": 0.8457
+    },
+    "questions": {
+     "mean_diff_pp": 0.14,
+     "splits_favouring_first": 6,
+     "n_splits": 10,
+     "p_value": 0.625
+    },
+    "roman_empire": {
+     "mean_diff_pp": 2.6,
+     "splits_favouring_first": 10,
+     "n_splits": 10,
+     "p_value": 0.002
+    },
+    "squirrel_filtered": {
+     "mean_diff_pp": 0.19,
+     "splits_favouring_first": 5,
+     "n_splits": 10,
+     "p_value": 0.7695
+    },
+    "tolokers": {
+     "mean_diff_pp": 0.1,
+     "splits_favouring_first": 8,
+     "n_splits": 10,
+     "p_value": 0.1309
+    }
+   },
+   "PRAT vs PRAT_fixed": {
+    "amazon_ratings": {
+     "mean_diff_pp": 0.09,
+     "splits_favouring_first": 5,
+     "n_splits": 10,
+     "p_value": 0.4766
+    },
+    "chameleon_filtered": {
+     "mean_diff_pp": 0.45,
+     "splits_favouring_first": 5,
+     "n_splits": 10,
+     "p_value": 0.8203
+    },
+    "minesweeper": {
+     "mean_diff_pp": 0.16,
+     "splits_favouring_first": 10,
+     "n_splits": 10,
+     "p_value": 0.002
+    },
+    "questions": {
+     "mean_diff_pp": 0.16,
+     "splits_favouring_first": 6,
+     "n_splits": 10,
+     "p_value": 0.4922
+    },
+    "roman_empire": {
+     "mean_diff_pp": 0.15,
+     "splits_favouring_first": 8,
+     "n_splits": 10,
+     "p_value": 0.084
+    },
+    "squirrel_filtered": {
+     "mean_diff_pp": -0.64,
+     "splits_favouring_first": 4,
+     "n_splits": 10,
+     "p_value": 0.4922
+    },
+    "tolokers": {
+     "mean_diff_pp": 0.01,
+     "splits_favouring_first": 5,
+     "n_splits": 10,
+     "p_value": 1.0
+    }
+   }
+  }
+ }
+}

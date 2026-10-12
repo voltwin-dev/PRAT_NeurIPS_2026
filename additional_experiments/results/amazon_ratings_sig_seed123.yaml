@@ -1,0 +1,43 @@
+dataset: amazon-ratings
+metric: accuracy
+n_splits: 10
+config:
+  dataset: amazon-ratings
+  hidden_dim: 512
+  num_layers: 2
+  num_heads: 8
+  hidden_dim_multiplier: 1
+  normalization: LayerNorm
+  dropout: 0.2
+  lr: 0.0003
+  weight_decay: 0.001
+  num_steps: 2000
+  warmup_proportion: 0.1
+  init_type: signature
+  seed: 123
+val_metric_mean: 0.5420218765735626
+val_metric_std: 0.004872743333744811
+test_metric_mean: 0.5338722765445709
+test_metric_std: 0.0038274153936306006
+val_metric_values:
+- 0.537971556186676
+- 0.5396047830581665
+- 0.535685122013092
+- 0.5420545339584351
+- 0.5397680997848511
+- 0.5461375117301941
+- 0.5485872626304626
+- 0.5361750721931458
+- 0.5469540953636169
+- 0.5472807288169861
+test_metric_values:
+- 0.5371549725532532
+- 0.5283357501029968
+- 0.532745361328125
+- 0.5294790267944336
+- 0.530458927154541
+- 0.5382981896400452
+- 0.5399314165115356
+- 0.5343785881996155
+- 0.5330719947814941
+- 0.5348685383796692

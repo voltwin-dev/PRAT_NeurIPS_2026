@@ -1,0 +1,19 @@
+# PRAT on questions (Platonov, 48,921 nodes, binary, ROC AUC). Largest of the
+# five; expect ~3-5 min per training run on a single A100. Keep num_steps
+# conservative initially.
+dataset: questions
+
+hidden_dim: 512
+num_layers: 5
+num_heads: 8
+hidden_dim_multiplier: 0.5
+normalization: LayerNorm
+dropout: 0.2
+
+lr: 1.0e-4
+weight_decay: 5.0e-4
+num_steps: 1000
+warmup_proportion: 0.0
+
+init_type: signature
+seed: 123

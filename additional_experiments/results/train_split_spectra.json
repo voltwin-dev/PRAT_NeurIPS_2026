@@ -1,0 +1,55 @@
+{
+  "source": "training-split signature eigenvalues logged by the ablation runs on the GPU cluster, /home/sky/prat/results/*.log (retrieved 2026-07-31)",
+  "note": "These are the eigenvalues of S_G computed on the training split, which is what initializes Lambda. Table 1 and Table 2 of the paper report the FULL-graph signature, so the two need not agree. Inertia below uses the paper's Fig. 8 convention, |lambda| < 1.0e-4 rounded to zero.",
+  "datasets": {
+    "roman-empire": {
+      "log": "init_roman_abs_pos.log",
+      "eigenvalues": [0.0030901993649454455, 0.0013388362899580308, 0.000737522011973697, 0.0005438599035744772, 0.0004508357829906888, 0.00030539970104743677, 0.0002171176135419831, 0.0001306329398462966, 9.053931408487492e-05, 4.538910513758216e-05, 2.9930403489790767e-06, -5.795911383536942e-05, -0.00018228589540437187, -0.00038649650741268875, -0.00040297966737426667, -0.0005843087442737037, -0.0014581001150010006, -0.00159476399661673],
+      "train_split_inertia": [8, 4, 6],
+      "paper_full_graph_inertia": [6, 7, 5]
+    },
+    "amazon-ratings": {
+      "log": "amazon_ratings_sig_seed123.log",
+      "eigenvalues": [0.0016834036350718362, 0.0005779712016725317, 0.0002517465607209964, 9.623890900506125e-05, 1.4134989056532511e-05],
+      "train_split_inertia": [3, 2, 0],
+      "paper_full_graph_inertia": [3, 2, 0]
+    },
+    "minesweeper": {
+      "log": "minesweeper_sig_seed123.log",
+      "eigenvalues": [0.0015968711361725692, 3.187886382743075e-05],
+      "train_split_inertia": [1, 1, 0],
+      "paper_full_graph_inertia": [1, 1, 0]
+    },
+    "tolokers": {
+      "log": "tolokers_sig_seed123.log",
+      "eigenvalues": [0.027245351663724653, 0.0017281627471847187],
+      "train_split_inertia": [2, 0, 0],
+      "paper_full_graph_inertia": [2, 0, 0]
+    },
+    "questions": {
+      "log": "questions_sig_seed123.log",
+      "eigenvalues": [0.00157177362140546, 2.266660343283502e-05],
+      "train_split_inertia": [1, 1, 0],
+      "paper_full_graph_inertia": [1, 1, 0]
+    },
+    "chameleon-filtered": {
+      "log": "chameleon_filtered_sig.log",
+      "eigenvalues": [0.1345136411847357, 0.014565909614681133, 0.0017002993144630961, -0.0037432011028569693, -0.0067781136956121795],
+      "train_split_inertia": [3, 0, 2],
+      "paper_full_graph_inertia": [3, 0, 2],
+      "relative_to_lambda1_percent": [100.0, 10.83, 1.26, -2.78, -5.04]
+    },
+    "squirrel-filtered": {
+      "log": "squirrel_filtered_sig.log",
+      "eigenvalues": [0.13750687816717985, 0.004418953604310642, 0.0002458694516743521, -0.0008982693604931605, -0.007038255893568143],
+      "train_split_inertia": [3, 0, 2],
+      "paper_full_graph_inertia": [2, 1, 2],
+      "relative_to_lambda1_percent": [100.0, 3.21, 0.18, -0.65, -5.12]
+    }
+  },
+  "reading": {
+    "squirrel_vs_chameleon": "Both filtered graphs have the same lambda_1 to two decimals, 0.1375 and 0.1345, but the tail differs. On filtered Chameleon lambda_2 carries 10.8 percent of lambda_1 and the two negative directions carry 2.8 and 5.0 percent. On filtered Squirrel lambda_2 carries only 3.2 percent and lambda_3 0.18 percent, so the spectrum is nearly flat beyond lambda_1 and the operative mechanism is near-zero suppression rather than sign. That is the quantitative basis for the PRAT versus PRAT_pos gap being significant on filtered Chameleon, 2.06 points at p=0.0391, and absent on filtered Squirrel, p=0.7695.",
+    "roman_flatness": "On roman-empire eleven of the eighteen training-split eigenvalues sit within 1e-4 of zero, so the magnitude profile is close to flat and the information the signature carries there is dominated by the presence of negative directions. This is why a sign-only, sign-flipped or random indefinite initialization of matching inertia stays within 0.7 points of PRAT on roman-empire while removing the negative directions costs 2.26 points at p=0.002.",
+    "train_vs_full": "Five of seven training-split inertias equal the published full-graph inertia. roman-empire, (8,4,6) against (6,7,5), and filtered Squirrel, (3,0,2) against (2,1,2), differ, which is expected since the model only ever sees the training split and the eigenvalues near the 1e-4 threshold move with the sample."
+  }
+}
