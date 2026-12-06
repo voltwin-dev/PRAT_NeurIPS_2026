@@ -1,5 +1,6 @@
 # Adapted from https://github.com/yandex-research/heterophilous-graphs
 # (MIT License, Copyright (c) 2023-present Yandex Research). See LICENSE in this directory.
+# The PRAT additions in this file are SolverX's and are covered by the SolverX Non-Commercial Research License in the root LICENSE.
 from torch import nn
 from modules import (ResidualModuleWrapper, FeedForwardModule, GCNModule, SAGEModule, GATModule, GATSepModule,
                      TransformerAttentionModule, TransformerAttentionSepModule, PRATModule)
