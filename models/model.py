@@ -118,16 +118,18 @@ class PRATModel(BaseGNN):
         drop: Hidden layer dropout rate
         init_type: Initialization type for D matrix ('signature', 'ones', 'index')
         data: PyG Data object for signature-based initialization
+        freeze_lambda: Keep D (the paper's Lambda) at its initialization (the PRAT_fixed ablation)
     """
     def __init__(self, nfeat, nhid, nclass, nlayers, heads=4,
-                 drop_in=0.5, drop=0.5, init_type='signature', data=None):
+                 drop_in=0.5, drop=0.5, init_type='signature', data=None, freeze_lambda=False):
         super().__init__(nfeat, nhid, nclass, nlayers, heads, drop_in, drop)
         self.init_type = init_type
 
         out_dim = nhid // heads
         for i in range(nlayers):
             self.convs.append(
-                PRAT(nhid, out_dim, nclass, heads=heads, init_type=init_type, data=data)
+                PRAT(nhid, out_dim, nclass, heads=heads, init_type=init_type, data=data,
+                     freeze_lambda=freeze_lambda)
             )
 
     def forward(self, data, return_attention=False, return_raw_scores=False):

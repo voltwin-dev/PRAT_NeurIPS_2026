@@ -17,11 +17,14 @@ pip install -r requirements.txt
 python experiments/benchmark_data/exp.py --models PRAT_sig
 python experiments/benchmark_data/exp.py --models PRAT_sig --nhid <dim> --lr <lr>   # set hyperparameters
 python experiments/benchmark_data/exp.py --models PRAT_sig --config-yaml my_config.yaml
+python experiments/benchmark_data/exp.py --models PRAT_sig PRAT_pos PRAT_fixed   # ablation (Table 5)
 
 # Synthetic graphs
 python experiments/synthetic_data/homophily_exp.py
 python experiments/synthetic_data/signature_exp.py
 ```
+
+`PRAT_pos` keeps the learnable diagonal Λ (`D` in the code) positive definite, and `PRAT_fixed` freezes Λ at its signature initialization while the projections keep training.
 
 The Platonov benchmarks (7 datasets, DGL) are in `experiments/benchmark_data/platonov/`; see its [README](experiments/benchmark_data/platonov/README.md).
 

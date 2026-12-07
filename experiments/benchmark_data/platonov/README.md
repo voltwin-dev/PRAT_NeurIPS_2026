@@ -18,6 +18,7 @@ Run from this directory. Each dataset uses its 10 predefined splits.
 ```bash
 python train.py --dataset roman-empire --model PRAT
 python train.py --dataset minesweeper --model PRAT --hidden_dim <dim> --lr <lr>   # set hyperparameters
+python train.py --dataset roman-empire --model PRAT_pos   # ablation (Table 13); also PRAT_fixed
 ```
 
 ## License

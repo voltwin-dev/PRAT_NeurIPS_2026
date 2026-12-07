@@ -66,6 +66,16 @@ def compute_signature_eigenvalues(dataset, split):
     return eigenvalues
 
 
+# PRAT and its two Table 13 ablation variants, all built from the same PRAT module: PRAT_pos keeps
+# D (the paper's Lambda) positive definite (softplus, starting at a scaled identity) and PRAT_fixed
+# freezes D at its signature initialization.
+PRAT_VARIANTS = {
+    'PRAT': {},
+    'PRAT_pos': {'init_type': 'ones'},
+    'PRAT_fixed': {'freeze_lambda': True},
+}
+
+
 def get_args():
     parser = argparse.ArgumentParser()
 
@@ -79,7 +89,8 @@ def get_args():
 
     # model architecture
     parser.add_argument('--model', type=str, default='GT-sep',
-                        choices=['ResNet', 'GCN', 'SAGE', 'GAT', 'GAT-sep', 'GT', 'GT-sep', 'PRAT'])
+                        choices=['ResNet', 'GCN', 'SAGE', 'GAT', 'GAT-sep', 'GT', 'GT-sep',
+                                 'PRAT', 'PRAT_pos', 'PRAT_fixed'])
     parser.add_argument('--num_layers', type=int, default=5)
     parser.add_argument('--hidden_dim', type=int, default=512)
     parser.add_argument('--hidden_dim_multiplier', type=float, default=1)
@@ -148,7 +159,7 @@ def main():
     torch.manual_seed(0)
 
     dataset = Dataset(name=args.dataset,
-                      add_self_loops=(args.model in ['GCN', 'GAT', 'GT', 'PRAT']),
+                      add_self_loops=(args.model in ['GCN', 'GAT', 'GT'] or args.model in PRAT_VARIANTS),
                       device=args.device,
                       use_sgc_features=args.use_sgc_features,
                       use_identity_features=args.use_identity_features,
@@ -158,7 +169,7 @@ def main():
     # PRAT's metric D has one entry per class. dataset.num_targets is 1 for binary tasks
     # (a single BCE logit), so the class count is taken from the labels instead.
     num_classes = None
-    if args.model == 'PRAT':
+    if args.model in PRAT_VARIANTS:
         num_classes = int(dataset.labels.max().item()) + 1
 
     logger = Logger(args, metric=dataset.metric, num_data_splits=dataset.num_data_splits)
@@ -166,11 +177,12 @@ def main():
     for run in range(1, args.num_runs + 1):
         # The signature is re-estimated for every run from the split that run trains on.
         signature_eigenvalues = None
-        if args.model == 'PRAT':
+        # PRAT_pos starts from a scaled identity and does not use the signature.
+        if args.model in ('PRAT', 'PRAT_fixed'):
             signature_eigenvalues = compute_signature_eigenvalues(dataset, split=dataset.cur_data_split)
             print(f'Split {dataset.cur_data_split + 1} signature eigenvalues: {signature_eigenvalues}')
 
-        model = Model(model_name=args.model,
+        model = Model(model_name='PRAT' if args.model in PRAT_VARIANTS else args.model,
                       num_layers=args.num_layers,
                       input_dim=dataset.num_node_features,
                       hidden_dim=args.hidden_dim,
@@ -180,7 +192,8 @@ def main():
                       normalization=args.normalization,
                       dropout=args.dropout,
                       num_classes=num_classes,
-                      signature_eigenvalues=signature_eigenvalues)
+                      signature_eigenvalues=signature_eigenvalues,
+                      **PRAT_VARIANTS.get(args.model, {}))
 
         model.to(args.device)
 
