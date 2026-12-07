@@ -18,8 +18,9 @@ Run from this directory. Each dataset uses its 10 predefined splits.
 ```bash
 python train.py --dataset roman-empire --model PRAT
 python train.py --dataset minesweeper --model PRAT --hidden_dim <dim> --lr <lr>   # set hyperparameters
+python train.py --dataset roman-empire --model PRAT_pos   # ablation (Table 13); also PRAT_fixed
 ```
 
 ## License
 
-`datasets.py`, `model.py`, `modules.py`, `train.py`, `utils.py` and `environment.yml` are copied or adapted from the official implementation of Platonov et al., Copyright (c) 2023-present Yandex Research, under the MIT License. The original notice is in `LICENSE` in this directory and applies to the portions derived from that code. The PRAT additions are covered by the license of this repository.
+`datasets.py`, `model.py`, `modules.py`, `train.py`, `utils.py` and `environment.yml` are copied or adapted from the official implementation of Platonov et al., Copyright (c) 2023-present Yandex Research, under the MIT License. The original notice is in `LICENSE` in this directory and applies to the portions derived from that code. The PRAT additions (`PRATModule` in `modules.py`, its registration in `model.py`, and the signature estimation and PRAT options in `train.py`) are SolverX's and are covered by the SolverX Non-Commercial Research License in the root `LICENSE`.

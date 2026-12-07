@@ -1,5 +1,6 @@
 # Adapted from https://github.com/yandex-research/heterophilous-graphs
 # (MIT License, Copyright (c) 2023-present Yandex Research). See LICENSE in this directory.
+# The PRAT additions in this file are SolverX's and are covered by the SolverX Non-Commercial Research License in the root LICENSE.
 from torch import nn
 from modules import (ResidualModuleWrapper, FeedForwardModule, GCNModule, SAGEModule, GATModule, GATSepModule,
                      TransformerAttentionModule, TransformerAttentionSepModule, PRATModule)
@@ -26,7 +27,8 @@ NORMALIZATION = {
 
 class Model(nn.Module):
     def __init__(self, model_name, num_layers, input_dim, hidden_dim, output_dim, hidden_dim_multiplier, num_heads,
-                 normalization, dropout, num_classes=None, signature_eigenvalues=None, init_type='signature'):
+                 normalization, dropout, num_classes=None, signature_eigenvalues=None, init_type='signature',
+                 freeze_lambda=False):
 
         super().__init__()
 
@@ -41,6 +43,7 @@ class Model(nn.Module):
             extra_kwargs['num_classes'] = num_classes if num_classes is not None else output_dim
             extra_kwargs['signature_eigenvalues'] = signature_eigenvalues
             extra_kwargs['init_type'] = init_type
+            extra_kwargs['freeze_lambda'] = freeze_lambda
 
         self.residual_modules = nn.ModuleList()
         for _ in range(num_layers):

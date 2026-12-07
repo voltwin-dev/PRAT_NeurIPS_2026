@@ -1,5 +1,6 @@
 # Adapted from https://github.com/yandex-research/heterophilous-graphs
 # (MIT License, Copyright (c) 2023-present Yandex Research). See LICENSE in this directory.
+# The PRAT additions in this file are SolverX's and are covered by the SolverX Non-Commercial Research License in the root LICENSE.
 import numpy as np
 import torch
 from torch import nn
@@ -247,7 +248,7 @@ class PRATModule(nn.Module):
     """
     def __init__(self, dim, hidden_dim_multiplier, num_heads, dropout,
                  num_classes=5, signature_eigenvalues=None,
-                 init_type='signature', **kwargs):
+                 init_type='signature', freeze_lambda=False, **kwargs):
         super().__init__()
 
         _check_dim_and_num_heads_consistency(dim, num_heads)
@@ -282,6 +283,10 @@ class PRATModule(nn.Module):
         nn.init.zeros_(self.W_v.bias)
 
         self._init_D(signature_eigenvalues)
+        # PRAT_fixed ablation: D (the paper's Lambda) stays at its initialization while W_q, W_v and
+        # the self-loop scale train, so the induced metric still adapts through the projection.
+        if freeze_lambda:
+            self.D.requires_grad_(False)
 
     def _init_D(self, eigenvalues):
         with torch.no_grad():

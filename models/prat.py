@@ -109,7 +109,7 @@ class PRAT(nn.Module):
     The attention scores are computed using a Pseudo-Riemannian metric.
     """
     def __init__(self, in_features, out_features, num_classes, heads=1, dropout=0.0, bias=True,
-                 data=None, init_type='signature', init_scale=1.0):
+                 data=None, init_type='signature', init_scale=1.0, freeze_lambda=False):
         super().__init__()
         self.in_features = in_features
         self.out_features = out_features
@@ -138,6 +138,11 @@ class PRAT(nn.Module):
         self.signature_matrix = None
 
         self.reset_parameters(data)
+
+        # PRAT_fixed ablation: D (the paper's Lambda) stays at its initialization while W_q, W_v and
+        # beta train, so the induced metric still adapts through the projection.
+        if freeze_lambda:
+            self.D.requires_grad_(False)
 
     def reset_parameters(self, data=None):
         for layer in [self.W_q, self.W_v]:

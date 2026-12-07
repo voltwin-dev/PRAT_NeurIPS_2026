@@ -107,15 +107,20 @@ def parse_model_name(model_name):
     Parse model name string to get model class and extra kwargs.
 
     Args:
-        model_name: Model name string (e.g., 'PRAT_sig', 'PRAT_ones', 'GATConv')
+        model_name: Model name string (e.g., 'PRAT_sig', 'PRAT_pos', 'PRAT_fixed', 'GATConv')
 
     Returns:
         tuple: (model_class, extra_kwargs)
     """
     if model_name == 'PRAT_sig':
         return PRATModel, {'init_type': 'signature'}
-    elif model_name == 'PRAT_ones':
+    elif model_name in ('PRAT_pos', 'PRAT_ones'):
+        # Table 5 ablation: softplus keeps D (the paper's Lambda) positive definite, starting at a
+        # scaled identity. 'PRAT_ones' is the older name of the same variant.
         return PRATModel, {'init_type': 'ones'}
+    elif model_name == 'PRAT_fixed':
+        # Table 5 ablation: D (the paper's Lambda) is frozen at its signature initialization.
+        return PRATModel, {'init_type': 'signature', 'freeze_lambda': True}
     elif model_name == 'PRAT':
         return PRATModel, {'init_type': 'signature'}
     elif model_name == 'ScaledDot':
@@ -725,8 +730,9 @@ if __name__ == '__main__':
                                  'cora', 'citeseer', 'pubmed'],
                         help='Datasets to run on. Default: all 8 standard benchmarks.')
     parser.add_argument('--models', nargs='+', default=['PRAT_sig'],
-                        help="Models to evaluate. PRAT variants: 'PRAT_sig' (signature init), "
-                             "'PRAT_ones' (identity init). Baselines: 'GCN', 'SAGE', 'GIN', 'GAT', "
+                        help="Models to evaluate. PRAT variants: 'PRAT_sig' (PRAT, signature init), "
+                             "'PRAT_pos' (Lambda kept positive definite; alias 'PRAT_ones'), 'PRAT_fixed' "
+                             "(Lambda frozen at the signature init). Baselines: 'GCN', 'SAGE', 'GIN', 'GAT', "
                              "'GATv2', 'ScaledDot', 'CPGNN', 'FAGCN', 'BernNet', 'GPR-GNN', 'H2GCN'.")
     parser.add_argument('--config-yaml', type=str, default=None,
                         help='Path to a YAML config that overrides DATASET_CONFIGS '
